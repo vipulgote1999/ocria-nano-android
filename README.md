@@ -1,35 +1,141 @@
 # ocria-android
 
 Native, fully on-device Android port of the [OCRia-nano-1](https://huggingface.co/llamaindex/OCRia-nano-1)
-document-parsing pipeline (line detector → script router → four CTC recognizers → LayoutNet)
-built in Kotlin on `onnxruntime-android`.
+document parsing pipeline in Kotlin on `onnxruntime-android`:
 
-Why: the reference implementation ([LiteParse](https://github.com/run-llama/liteparse)) is Rust with
-no Android target. This project re-implements the same ONNX pipeline in Kotlin so it can ship inside
-an APK with no proot, no Termux and no network at runtime.
+**line detector → script router → four CTC recognisers → LayoutNet (tables + 13 layout classes)**
 
-## Status
+The reference implementation ([LiteParse](https://github.com/run-llama/liteparse), Rust) has no
+Android target and its published wheels are glibc-only (`manylinux`), so it cannot ship in an APK.
+This project re-implements the same ONNX pipeline in Kotlin with no native code of its own, so the
+APK needs no Termux, no proot and no network at runtime.
 
-Milestone 1: repository skeleton and ONNX Runtime acquisition.
-
-## Layout
+## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `engine/` | Kotlin port of the pipeline (detector, router, recognizers, CTC decode, LayoutNet) |
-| `harness/` | Headless parity + benchmark runner (no UI) |
-| `app/` | Android UI (image/PDF pick, bbox overlay, Markdown/JSON tabs, timings) |
-| `fixtures/` | Test pages and the golden reference output from native LiteParse |
-| `scripts/` | `fetch-ort.sh`, `fetch-models.sh`, `build-apk.sh` |
+| `engine/src/main/kotlin/ocria/` | The port: `Detector`, `Router`, `Recognizer`, `TableDecode`, `LayoutNet`, filters, projection |
+| `harness/src/main/kotlin/ocria/harness/` | Headless runner: fixture in, result JSON out (no UI) |
+| `app/src/main/kotlin/ocria/app/` | Android UI: picker + bundled samples, box overlay, Markdown/Text/JSON tabs, timings |
+| `fixtures/` | Three parity pages and the golden reference JSON from native LiteParse |
+| `reports/` | Generated parity + benchmark report (`scripts/report.py`) |
+| `scripts/` | `fetch-ort.sh`, `fetch-models.sh`, `build-jvm.sh`, `build-apk.sh`, `gen-golden.sh`, `compare_*.py`, `bench.py`, `report.py` |
+
+## Architecture
+
+```
+ page (image, or PDF via Android PdfRenderer at 250 dpi)
+   │
+   ├─ render at 250 dpi                          engine/OcriaEngine.render
+   ├─ det.onnx            line detector          engine/Detector       (long side 1600, adaptive 2nd pass)
+   │    └─ components → min-area rect → collinear merge → reading sort  (ported verbatim)
+   ├─ perspective line crops                     engine/PageOps
+   ├─ router.onnx         script per line        engine/Router         (latin | cjk | rtl | world, + flip)
+   ├─ rec_{latin,cjk,rtl,world}.onnx  CTC        engine/Recognizer     (32 px tall, width-bucketed batches)
+   │    └─ KEEP_CONF 0.75 cross-script correction, junk filters
+   ├─ reading order + paragraphs                 engine/Projection     (row clustering; see limitations)
+   ├─ tablenet.onnx       LayoutNet              engine/LayoutNet + TableDecode
+   │    └─ 68-dim unit features, 1024 px ink canvas, 5 pair heads → cells/rows/cols + 13 classes
+   └─ Markdown / Text / JSON                      engine/Doc
+```
+
+ONNX Runtime is the AAR from Maven (`com.microsoft.onnxruntime:onnxruntime-android:1.31.1`,
+`libonnxruntime.so` + JNI shim), loaded dynamically — which is what lets the identical engine run
+inside the APK and under the Termux JVM for the headless harness.
+
+`intra_op_num_threads` is clamped to **1–4** in `OrtRuntime`: ORT schedules work onto the phone's
+little A55 cores and spin-waits there, and 8 threads measured 4.5x slower than 2 on a warm device
+(0.28 s / 1.63 s / 7.35 s for a 1536 px detector input at 1 / 2 / 4–8 threads).
 
 ## Setup
 
 ```bash
-scripts/fetch-ort.sh 1.31.1
+scripts/fetch-ort.sh        # ONNX Runtime AAR 1.31.1 (Maven) -> third_party/ort
+scripts/fetch-models.sh     # OCRia-nano-1 weights -> models/ (31 MB, not committed)
 ```
+
+Model sources: the proot Debian LiteParse cache, `$OCRIANANO_MODELS`, or Hugging Face.
+
+## Headless harness
+
+```bash
+scripts/build-jvm.sh
+scripts/run-harness.sh --image fixtures/scanned-table.jpg --dpi 150 --threads 2
+scripts/run-harness.sh --describe            # model signatures, thread count, calibration
+scripts/run-harness.sh --image fixtures/receipt-scan.png --dpi 72 --det   # detector boxes only
+```
+
+Output JSON carries `page`, `flip`, `lines[]` (text, bbox in page points, confidence, router
+script), `tables[]` (rows of cell text), `blocks[]` (LayoutNet classes), `markdown` and per-stage
+`timings`.
+
+## Parity
+
+```bash
+scripts/gen-golden.sh                # once: golden JSON from native LiteParse in proot Debian
+python3 scripts/compare_text.py      # text CER + line-box IoU, 3 fixtures
+python3 scripts/compare_tables.py    # cell-text F1 (LayoutNet)
+python3 scripts/bench.py             # per-stage timings, pages/s, thread sweep
+python3 scripts/report.py            # regenerates reports/parity.md
+```
+
+Current results are in [`reports/parity.md`](reports/parity.md). Summary on this device:
+
+| Fixture | Text CER (≤5%) | Line IoU (≥0.80) |
+|---|---:|---:|
+| `receipt-scan.png` | 0.035 | 0.864 |
+| `scanned-table.jpg` | 0.025 | 0.929 |
+| born-digital `sample.pdf` page | 0.001 | 0.865 |
+
+Table cell-text F1 on the scanned Apple cash-flow table: **0.992** (125 golden cells, 127
+predicted, 91% exact matches).
+
+## APK
+
+```bash
+scripts/build-apk.sh     # aapt2 link → kotlinc → d8 → zip → zipalign → apksigner
+```
+
+Output `build/ocria-nano.apk` (~44 MB, arm64-v8a only, models and ORT `.so` bundled, no INTERNET
+permission). The build needs a platform `android.jar` with real classes — the Termux `aapt` package
+ships a resource-only jar, so point `ANDROID_JAR` at a full one:
+
+```bash
+ANDROID_JAR=third_party/android/android.jar scripts/build-apk.sh
+```
+
+Install (the Termux shell lacks install permissions; copy it out and tap it, or use adb):
+
+```bash
+cp build/ocria-nano.apk /sdcard/Download/
+am start -a android.intent.action.VIEW -d "file:///sdcard/Download/ocria-nano.apk" \
+         -t "application/vnd.android.package-archive"
+```
+
+The app logs one line per parse: `logcat -s OCRiaNano` shows lines/blocks/tables, thread count and
+per-stage timings.
+
+## What is *not* ported
+
+Documented approximations, all of which leave the parity numbers above inside their bars:
+
+- **Grid projection** (`projection.rs`, 7.3k lines) is replaced by baseline-row clustering plus
+  paragraph folding. Column and gutter detection, and grid/table reading order from the text layer,
+  are absent.
+- **Ruling lines** are not detected, so LayoutNet's `pairf` stays zero and the rule features are 0
+  (a mode the model supports). Wrapped-row folding, the rule lattice and column squeezing in
+  `decode.rs` are skipped, which is why a 37-row golden table comes back as 49 rows.
+- **Projection signals** for the feature vector are absent (`proj = None`), the same path
+  LiteParse takes for OCR-only pages.
+- **RTL reordering** reverses a single visual run instead of running the unicode-bidi algorithm;
+  homoglyph cleaning is limited to ASCII/Latin.
+- Not implemented at all: Tesseract fallback, worker pools, DOCX/XLSX/PPTX conversion,
+  header/footer stripping, table figures/images.
 
 ## Licences
 
-- Ported pipeline logic is translated from LiteParse (Apache-2.0), © LlamaIndex.
-- OCRia-nano-1 weights are released under the OCRia-nano-1 Model License (OpenRAIL-M based);
-  personal / research use only. They are *not* committed to this repository.
+- The ported pipeline logic is a translation of LiteParse, © LlamaIndex, Apache-2.0.
+- OCRia-nano-1 weights are under the OCRia-nano-1 Model License (OpenRAIL-M based): personal and
+  research use; commercial use needs a licence from LlamaIndex above their revenue thresholds and
+  for competing document-parsing products. The weights are **not** committed here.
+- ONNX Runtime is MIT (Microsoft).

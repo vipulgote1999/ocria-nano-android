@@ -1,0 +1,66 @@
+{
+ "fixtures": {
+  "receipt-scan.png": {
+   "lines": 9,
+   "tables": 0,
+   "stages_ms": {
+    "render": 384.7,
+    "det": 2208.6,
+    "crop": 659.3,
+    "router": 335.8,
+    "recognize": 642.4,
+    "project": 12.1,
+    "layoutnet": 569.7
+   },
+   "total_ms": 4812.6,
+   "pages_per_s": 0.21,
+   "load_models_ms": 1847.1
+  },
+  "scanned-table.jpg": {
+   "lines": 136,
+   "tables": 1,
+   "stages_ms": {
+    "render": 472.2,
+    "det": 2053.1,
+    "crop": 601.6,
+    "router": 827.7,
+    "recognize": 1924.5,
+    "project": 21.4,
+    "layoutnet": 1249.4
+   },
+   "total_ms": 7149.9,
+   "pages_per_s": 0.14,
+   "load_models_ms": 1744.7
+  },
+  "sample-page1.png": {
+   "lines": 36,
+   "tables": 0,
+   "stages_ms": {
+    "render": 0.1,
+    "det": 2133.5,
+    "crop": 897.8,
+    "router": 509.6,
+    "recognize": 1681.1,
+    "project": 13.3,
+    "layoutnet": 548.8
+   },
+   "total_ms": 5784.2,
+   "pages_per_s": 0.17,
+   "load_models_ms": 1709.7
+  }
+ },
+ "thread_sweep": {
+  "1": {
+   "total_ms": 6321.6,
+   "det_ms": 3241.1
+  },
+  "2": {
+   "total_ms": 4684.8,
+   "det_ms": 2196.6
+  },
+  "4": {
+   "total_ms": 5352.1,
+   "det_ms": 2697.8
+  }
+ }
+}

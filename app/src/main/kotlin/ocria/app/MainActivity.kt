@@ -223,6 +223,11 @@ class MainActivity : Activity() {
             val timings = Timings()
             val result = engine.parse(img, name, timings)
             doc = result
+            android.util.Log.i(
+                "OCRiaNano",
+                "parsed ${result.name} lines=${result.lines.size} blocks=${result.blocks.size} " +
+                    "tables=${result.tables.size} threads=$threads timings=${result.timings}",
+            )
             ui {
                 overlay.setPage(pageBitmap!!, result.pageWidth, result.pageHeight, result.lines)
                 status.text = summary(result)
@@ -250,6 +255,7 @@ class MainActivity : Activity() {
     }
 
     private fun fail(t: Throwable) {
+        android.util.Log.e("OCRiaNano", "failed: ${t.message}", t)
         ui {
             status.text = "Failed: ${t.message}"
             output.text = t.stackTraceToString()
