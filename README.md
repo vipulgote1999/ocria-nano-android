@@ -113,6 +113,14 @@ am start -a android.intent.action.VIEW -d "file:///sdcard/Download/ocria-nano.ap
          -t "application/vnd.android.package-archive"
 ```
 
+Input handling: PDFs open through Android's own `PdfRenderer` with **every page** rendered on
+demand (prev/next row for multi-page documents, parsed pages cached); images are decoded with
+`inSampleSize` so a 12 MP photo stays under 20 MP, EXIF orientation is applied, and the page DPI
+comes from the file metadata. The type is decided by magic bytes, not the name, so a PDF returned
+as `report` still opens; TIFF, Office and SVG files get an actionable message. The OCR render is
+capped at 3200 px on the long side (the detector sees 1600), which keeps a large phone photo from
+allocating a 780 MB bitmap.
+
 The app logs one line per parse (`logcat -s OCRiaNano`) **and** writes a run report through
 MediaStore to `Download/OCRia/run-<timestamp>.json`: device, thread count, page, per-stage timings
 and line/table/block counts. That report is the on-device evidence when the Termux shell cannot read

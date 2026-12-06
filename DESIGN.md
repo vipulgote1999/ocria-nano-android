@@ -29,6 +29,7 @@ What we do that neither does:
 | Empty | authored page glyph, one line of copy, primary action + three sample chips |
 | Loading | stage label from the engine ("detecting lines", "reading text", "building tables"), progress bar, page preview behind it |
 | Success | page + boxes, segmented control (Markdown / Text / JSON), instrument strip, counts |
+| Multi-page | a quiet row under the page card: `‹ previous` · `page 2 of 5` · `next ›`, disabled at the ends |
 | Empty result | "No text found on this page" + what to try, page still visible |
 | Error | inline card with the failure and a retry that repeats the last input |
 
