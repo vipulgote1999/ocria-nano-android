@@ -1,0 +1,1560 @@
+{
+ "fixture": "sample.pdf",
+ "engine": "liteparse(proot,ocria-nano)",
+ "dpi": 250.0,
+ "elapsed_s": 0.539,
+ "num_pages": 1,
+ "markdown": "# Sample PDF\n\n# This is a simple PDF file. Fun fun fun.\n\nLorem ipsum dolor sit amet, consectetuer adipiscing elit. Phasellus facilisis odio sed mi. Curabitur suscipit. Nullam vel nisi. Etiam semper ipsum ut lectus. Proin aliquam, erat eget pharetra commodo, eros mi condimentum quam, sed commodo justo quam ut velit. Integer a erat. Cras laoreet ligula cursus enim. Aenean scelerisque velit et tellus. Vestibulum dictum aliquet sem. Nulla facilisi. Vestibulum accumsan ante vitae elit. Nulla erat dolor, blandit in, rutrum quis, semper pulvinar, enim. Nullam varius congue risus. Vivamus sollicitudin, metus ut interdum eleifend, nisi tellus pellentesque elit, tristique accumsan eros quam et risus. Suspendisse libero odio, mattis sit amet, aliquet eget, hendrerit vel, nulla. Sed vitae augue. Aliquam erat volutpat. Aliquam feugiat vulputate nisl. Suspendisse quis nulla pretium ante pretium mollis. Proin velit ligula, sagittis at, egestas a, pulvinar quis, nisl. Pellentesque sit amet lectus. Praesent pulvinar, nunc quis iaculis sagittis, justo quam lobortis tortor, sed vestibulum dui metus venenatis est. Nunc cursus ligula. Nulla facilisi. Phasellus ullamcorper consectetuer ante. Duis tincidunt, urna id condimentum luctus, nibh ante vulputate sapien, id sagittis massa orci ut enim. Pellentesque vestibulum convallis sem. Nulla consequat quam ut nisl. Nullam est. Curabitur tincidunt dapibus lorem. Proin velit turpis, scelerisque sit amet, iaculis nec, rhoncus ac, ipsum. Phasellus lorem arcu, feugiat eu, gravida eu, consequat molestie, ipsum. Nullam vel est ut ipsum volutpat feugiat. Aenean pellentesque. In mauris. Pellentesque dui nisi, iaculis eu, rhoncus in, venenatis ac, ante. Ut odio justo, scelerisque vel, facilisis non, commodo a, pede. Cras nec massa sit amet tortor volutpat varius. Donec lacinia, neque a luctus aliquet, pede massa imperdiet ante, at varius lorem pede sed sapien. Fusce erat nibh, aliquet in, eleifend eget, commodo eget, erat. Fusce consectetuer. Cras risus tortor, porttitor nec, tristique sed, convallis semper, eros. Fusce vulputate ipsum a mauris. Phasellus mollis. Curabitur sed urna. Aliquam nec sapien non nibh pulvinar convallis. Vivamus facilisis augue quis quam. Proin cursus aliquet metus. Suspendisse lacinia. Nulla at tellus ac turpis eleifend scelerisque. Maecenas a pede vitae enim commodo interdum. Donec odio. Sed sollicitudin dui vitae justo. Morbi elit nunc, facilisis a, mollis a, molestie at, lectus. Suspendisse eget mauris eu tellus molestie cursus. Duis ut magna at justo dignissim condimentum. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vivamus varius. Ut sit amet diam suscipit mauris ornare aliquam. Sed varius. Duis arcu. Etiam tristique massa eget dui. Phasellus congue. Aenean est erat, tincidunt eget, venenatis quis, commodo at, quam.",
+ "pages": [
+  {
+   "page_num": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "render": {
+    "width": 2125,
+    "height": 2750,
+    "dpi": 250.0
+   },
+   "text_items": [
+    {
+     "text": "Sample",
+     "bbox": {
+      "x": 72.0,
+      "y": 72.4840087890625,
+      "w": 109.33200073242188,
+      "h": 41.18402099609375
+     },
+     "confidence": null
+    },
+    {
+     "text": "PDF",
+     "bbox": {
+      "x": 191.33999633789062,
+      "y": 72.4840087890625,
+      "w": 61.77598571777344,
+      "h": 41.18402099609375
+     },
+     "confidence": null
+    },
+    {
+     "text": "This is a simple PDF file. Fun fun fun.",
+     "bbox": {
+      "x": 72.0,
+      "y": 114.88201904296875,
+      "w": 284.0039367675781,
+      "h": 20.95196533203125
+     },
+     "confidence": null
+    },
+    {
+     "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Phasellus facilisis odio",
+     "bbox": {
+      "x": 72.0,
+      "y": 151.39599609375,
+      "w": 423.8998718261719,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "sed mi.",
+     "bbox": {
+      "x": 500.74786376953125,
+      "y": 151.39599609375,
+      "w": 39.300048828125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Curabitur suscipit. Nullam vel nisi. Etiam semper ipsum ut lectus. Proin aliquam, erat eget",
+     "bbox": {
+      "x": 72.0,
+      "y": 166.39599609375,
+      "w": 468.12005615234375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "pharetra",
+     "bbox": {
+      "x": 72.0,
+      "y": 181.39599609375,
+      "w": 42.92401123046875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "commodo, eros",
+     "bbox": {
+      "x": 121.36801147460938,
+      "y": 181.39599609375,
+      "w": 85.15199279785156,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "mi",
+     "bbox": {
+      "x": 212.9639892578125,
+      "y": 181.39599609375,
+      "w": 12.216018676757812,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "condimentum",
+     "bbox": {
+      "x": 231.63601684570312,
+      "y": 181.39599609375,
+      "w": 71.11199951171875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "quam, sed commodo justo quam ut velit.",
+     "bbox": {
+      "x": 309.1919860839844,
+      "y": 181.39599609375,
+      "w": 230.91616821289062,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Integer",
+     "bbox": {
+      "x": 72.0,
+      "y": 196.39599609375,
+      "w": 35.56800079345703,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "a",
+     "bbox": {
+      "x": 115.82400512695312,
+      "y": 196.39599609375,
+      "w": 6.227996826171875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "erat.",
+     "bbox": {
+      "x": 130.29600524902344,
+      "y": 196.39599609375,
+      "w": 23.124008178710938,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Cras",
+     "bbox": {
+      "x": 161.68801879882812,
+      "y": 196.39599609375,
+      "w": 24.227981567382812,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "laoreet",
+     "bbox": {
+      "x": 194.17202758789062,
+      "y": 196.39599609375,
+      "w": 34.7039794921875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "ligula",
+     "bbox": {
+      "x": 237.13198852539062,
+      "y": 196.39599609375,
+      "w": 26.004058837890625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "cursus",
+     "bbox": {
+      "x": 271.39202880859375,
+      "y": 196.39599609375,
+      "w": 34.44000244140625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "enim.",
+     "bbox": {
+      "x": 314.0880126953125,
+      "y": 196.39599609375,
+      "w": 28.2239990234375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Aenean",
+     "bbox": {
+      "x": 350.5080261230469,
+      "y": 196.39599609375,
+      "w": 39.191986083984375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "scelerisque",
+     "bbox": {
+      "x": 397.9560241699219,
+      "y": 196.39599609375,
+      "w": 58.007965087890625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "velit",
+     "bbox": {
+      "x": 464.219970703125,
+      "y": 196.39599609375,
+      "w": 19.77606201171875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "et",
+     "bbox": {
+      "x": 492.2520446777344,
+      "y": 196.39599609375,
+      "w": 9.780029296875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "tellus.",
+     "bbox": {
+      "x": 510.2881164550781,
+      "y": 196.39599609375,
+      "w": 29.772064208984375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Vestibulum",
+     "bbox": {
+      "x": 71.94000244140625,
+      "y": 211.39599609375,
+      "w": 56.2919921875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "dictum aliquet sem.",
+     "bbox": {
+      "x": 133.60800170898438,
+      "y": 211.39599609375,
+      "w": 105.18002319335938,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Nulla facilisi.",
+     "bbox": {
+      "x": 244.16403198242188,
+      "y": 211.39599609375,
+      "w": 64.4759521484375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Vestibulum",
+     "bbox": {
+      "x": 313.95599365234375,
+      "y": 211.39599609375,
+      "w": 56.2919921875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "accumsan ante vitae elit.",
+     "bbox": {
+      "x": 375.62396240234375,
+      "y": 211.39599609375,
+      "w": 133.48809814453125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Nulla",
+     "bbox": {
+      "x": 514.488037109375,
+      "y": 211.39599609375,
+      "w": 25.56005859375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "erat",
+     "bbox": {
+      "x": 72.0,
+      "y": 226.39599609375,
+      "w": 19.788002014160156,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "dolor,",
+     "bbox": {
+      "x": 97.95600128173828,
+      "y": 226.39599609375,
+      "w": 28.47600555419922,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "blandit",
+     "bbox": {
+      "x": 132.60000610351562,
+      "y": 226.39599609375,
+      "w": 34.43998718261719,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "in,",
+     "bbox": {
+      "x": 173.2080078125,
+      "y": 226.39599609375,
+      "w": 12.0,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "rutrum",
+     "bbox": {
+      "x": 191.38800048828125,
+      "y": 226.39599609375,
+      "w": 33.99601745605469,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "quis,",
+     "bbox": {
+      "x": 231.55201721191406,
+      "y": 226.39599609375,
+      "w": 24.660018920898438,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "semper pulvinar,",
+     "bbox": {
+      "x": 262.3800048828125,
+      "y": 226.39599609375,
+      "w": 87.095947265625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "enim.",
+     "bbox": {
+      "x": 355.64398193359375,
+      "y": 226.39599609375,
+      "w": 28.223968505859375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Nullam varius",
+     "bbox": {
+      "x": 390.0479736328125,
+      "y": 226.39599609375,
+      "w": 71.7120361328125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "congue risus.",
+     "bbox": {
+      "x": 467.91595458984375,
+      "y": 226.39599609375,
+      "w": 72.179931640625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Vivamus",
+     "bbox": {
+      "x": 71.94000244140625,
+      "y": 241.39599609375,
+      "w": 43.46400451660156,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "sollicitudin,",
+     "bbox": {
+      "x": 122.5320053100586,
+      "y": 241.39599609375,
+      "w": 56.43598175048828,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "metus",
+     "bbox": {
+      "x": 186.1079864501953,
+      "y": 241.39599609375,
+      "w": 31.992019653320312,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "ut",
+     "bbox": {
+      "x": 225.24000549316406,
+      "y": 241.39599609375,
+      "w": 9.995986938476562,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "interdum",
+     "bbox": {
+      "x": 242.36398315429688,
+      "y": 241.39599609375,
+      "w": 45.347991943359375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "eleifend,",
+     "bbox": {
+      "x": 294.8399658203125,
+      "y": 241.39599609375,
+      "w": 42.89996337890625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "nisi",
+     "bbox": {
+      "x": 344.87994384765625,
+      "y": 241.39599609375,
+      "w": 16.656005859375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "tellus",
+     "bbox": {
+      "x": 368.67596435546875,
+      "y": 241.39599609375,
+      "w": 26.435943603515625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "pellentesque",
+     "bbox": {
+      "x": 402.25189208984375,
+      "y": 241.39599609375,
+      "w": 65.3399658203125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "elit,",
+     "bbox": {
+      "x": 474.73187255859375,
+      "y": 241.39599609375,
+      "w": 17.556060791015625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "tristique",
+     "bbox": {
+      "x": 499.4279479980469,
+      "y": 241.39599609375,
+      "w": 40.656036376953125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "accumsan eros",
+     "bbox": {
+      "x": 72.0,
+      "y": 256.39599609375,
+      "w": 81.97200012207031,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "quam et risus.",
+     "bbox": {
+      "x": 160.11599731445312,
+      "y": 256.39599609375,
+      "w": 78.96000671386719,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Suspendisse",
+     "bbox": {
+      "x": 245.23199462890625,
+      "y": 256.39599609375,
+      "w": 66.21600341796875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "libero",
+     "bbox": {
+      "x": 317.60394287109375,
+      "y": 256.39599609375,
+      "w": 27.803955078125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "odio,",
+     "bbox": {
+      "x": 351.55194091796875,
+      "y": 256.39599609375,
+      "w": 25.7879638671875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "mattis",
+     "bbox": {
+      "x": 383.49591064453125,
+      "y": 256.39599609375,
+      "w": 31.319976806640625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "sit",
+     "bbox": {
+      "x": 420.9599304199219,
+      "y": 256.39599609375,
+      "w": 11.54400634765625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "amet,",
+     "bbox": {
+      "x": 438.659912109375,
+      "y": 256.39599609375,
+      "w": 29.339996337890625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "aliquet",
+     "bbox": {
+      "x": 474.1439208984375,
+      "y": 256.39599609375,
+      "w": 33.78009033203125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "eget,",
+     "bbox": {
+      "x": 514.0679931640625,
+      "y": 256.39599609375,
+      "w": 26.01605224609375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "hendrerit vel, nulla. Sed vitae augue. Aliquam erat volutpat. Aliquam feugiat vulputate nisl.",
+     "bbox": {
+      "x": 72.0,
+      "y": 271.39599609375,
+      "w": 468.0960693359375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Suspendisse quis nulla pretium ante pretium mollis. Proin velit ligula, sagittis at, egestas a,",
+     "bbox": {
+      "x": 72.0,
+      "y": 286.39599609375,
+      "w": 468.16790771484375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "pulvinar quis, nisl.",
+     "bbox": {
+      "x": 72.0,
+      "y": 301.39599609375,
+      "w": 91.10400390625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Pellentesque",
+     "bbox": {
+      "x": 72.0,
+      "y": 331.39599609375,
+      "w": 66.01200866699219,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sit",
+     "bbox": {
+      "x": 144.49200439453125,
+      "y": 331.39599609375,
+      "w": 11.543991088867188,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "amet lectus.",
+     "bbox": {
+      "x": 162.50399780273438,
+      "y": 331.39599609375,
+      "w": 66.25199890136719,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Praesent",
+     "bbox": {
+      "x": 235.2360076904297,
+      "y": 331.39599609375,
+      "w": 45.79197692871094,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "pulvinar,",
+     "bbox": {
+      "x": 287.4959716796875,
+      "y": 331.39599609375,
+      "w": 42.02398681640625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "nunc quis",
+     "bbox": {
+      "x": 335.98797607421875,
+      "y": 331.39599609375,
+      "w": 53.364044189453125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "iaculis",
+     "bbox": {
+      "x": 395.82000732421875,
+      "y": 331.39599609375,
+      "w": 31.33197021484375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sagittis,",
+     "bbox": {
+      "x": 433.6200256347656,
+      "y": 331.39599609375,
+      "w": 39.324005126953125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "justo",
+     "bbox": {
+      "x": 479.0760498046875,
+      "y": 331.39599609375,
+      "w": 24.996002197265625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "quam",
+     "bbox": {
+      "x": 510.5400695800781,
+      "y": 331.39599609375,
+      "w": 29.555999755859375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "lobortis",
+     "bbox": {
+      "x": 72.0,
+      "y": 346.39599609375,
+      "w": 37.7760009765625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "tortor,",
+     "bbox": {
+      "x": 114.80400085449219,
+      "y": 346.39599609375,
+      "w": 30.251998901367188,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sed vestibulum dui metus venenatis est. Nunc cursus ligula. Nulla facilisi.",
+     "bbox": {
+      "x": 150.08401489257812,
+      "y": 346.39599609375,
+      "w": 389.9760437011719,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Phasellus ullamcorper consectetuer ante. Duis tincidunt, urna id condimentum luctus, nibh",
+     "bbox": {
+      "x": 72.0,
+      "y": 361.39599609375,
+      "w": 468.09588623046875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "ante",
+     "bbox": {
+      "x": 72.0,
+      "y": 376.39599609375,
+      "w": 22.452003479003906,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "vulputate",
+     "bbox": {
+      "x": 99.94800567626953,
+      "y": 376.39599609375,
+      "w": 47.11199188232422,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sapien,",
+     "bbox": {
+      "x": 152.5679931640625,
+      "y": 376.39599609375,
+      "w": 37.11602783203125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "id",
+     "bbox": {
+      "x": 195.17999267578125,
+      "y": 376.39599609375,
+      "w": 9.108016967773438,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sagittis",
+     "bbox": {
+      "x": 209.79598999023438,
+      "y": 376.39599609375,
+      "w": 35.98802185058594,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "massa orci ut enim.",
+     "bbox": {
+      "x": 251.27999877929688,
+      "y": 376.39599609375,
+      "w": 107.4119873046875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Pellentesque",
+     "bbox": {
+      "x": 364.1999816894531,
+      "y": 376.39599609375,
+      "w": 66.01199340820312,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "vestibulum",
+     "bbox": {
+      "x": 435.71990966796875,
+      "y": 376.39599609375,
+      "w": 55.320068359375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "convallis",
+     "bbox": {
+      "x": 496.5359802246094,
+      "y": 376.39599609375,
+      "w": 43.560028076171875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sem. Nulla consequat quam ut nisl. Nullam est. Curabitur tincidunt dapibus lorem. Proin",
+     "bbox": {
+      "x": 72.0,
+      "y": 391.39599609375,
+      "w": 468.08392333984375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "velit",
+     "bbox": {
+      "x": 72.0,
+      "y": 406.3959655761719,
+      "w": 19.7760009765625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "turpis,",
+     "bbox": {
+      "x": 97.46400451660156,
+      "y": 406.3959655761719,
+      "w": 31.991989135742188,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "scelerisque",
+     "bbox": {
+      "x": 135.15599060058594,
+      "y": 406.3959655761719,
+      "w": 58.008026123046875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "sit",
+     "bbox": {
+      "x": 198.85202026367188,
+      "y": 406.3959655761719,
+      "w": 11.543991088867188,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "amet,",
+     "bbox": {
+      "x": 216.072021484375,
+      "y": 406.3959655761719,
+      "w": 29.339996337890625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "iaculis",
+     "bbox": {
+      "x": 251.10003662109375,
+      "y": 406.3959655761719,
+      "w": 31.33203125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "nec,",
+     "bbox": {
+      "x": 288.1080322265625,
+      "y": 406.3959655761719,
+      "w": 22.23602294921875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "rhoncus ac, ipsum.",
+     "bbox": {
+      "x": 316.04400634765625,
+      "y": 406.3959655761719,
+      "w": 103.59600830078125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Phasellus",
+     "bbox": {
+      "x": 425.34002685546875,
+      "y": 406.3959655761719,
+      "w": 48.88800048828125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "lorem arcu,",
+     "bbox": {
+      "x": 479.927978515625,
+      "y": 406.3959655761719,
+      "w": 60.1800537109375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "feugiat",
+     "bbox": {
+      "x": 72.0,
+      "y": 421.3959655761719,
+      "w": 34.45201110839844,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "eu,",
+     "bbox": {
+      "x": 113.2080078125,
+      "y": 421.3959655761719,
+      "w": 16.00799560546875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "gravida",
+     "bbox": {
+      "x": 135.98399353027344,
+      "y": 421.3959655761719,
+      "w": 37.57200622558594,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "eu,",
+     "bbox": {
+      "x": 180.31198120117188,
+      "y": 421.3959655761719,
+      "w": 16.00799560546875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "consequat",
+     "bbox": {
+      "x": 203.08799743652344,
+      "y": 421.3959655761719,
+      "w": 54.45597839355469,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "molestie,",
+     "bbox": {
+      "x": 264.29998779296875,
+      "y": 421.3959655761719,
+      "w": 46.22393798828125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "ipsum.",
+     "bbox": {
+      "x": 317.29193115234375,
+      "y": 421.3959655761719,
+      "w": 34.656005859375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Nullam",
+     "bbox": {
+      "x": 358.70391845703125,
+      "y": 421.3959655761719,
+      "w": 35.5560302734375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "vel",
+     "bbox": {
+      "x": 401.01593017578125,
+      "y": 421.3959655761719,
+      "w": 14.003997802734375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "est",
+     "bbox": {
+      "x": 421.77587890625,
+      "y": 421.3959655761719,
+      "w": 15.552001953125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "ut",
+     "bbox": {
+      "x": 444.08392333984375,
+      "y": 421.3959655761719,
+      "w": 9.9959716796875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "ipsum",
+     "bbox": {
+      "x": 460.8359069824219,
+      "y": 421.3959655761719,
+      "w": 31.32000732421875,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "volutpat",
+     "bbox": {
+      "x": 498.9119567871094,
+      "y": 421.3959655761719,
+      "w": 41.112091064453125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "feugiat. Aenean pellentesque.",
+     "bbox": {
+      "x": 72.0,
+      "y": 436.3959655761719,
+      "w": 152.26800537109375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "In",
+     "bbox": {
+      "x": 72.0,
+      "y": 466.3959655761719,
+      "w": 9.108001708984375,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "mauris. Pellentesque dui nisi, iaculis",
+     "bbox": {
+      "x": 85.83599853515625,
+      "y": 466.3959655761719,
+      "w": 189.5400390625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "eu, rhoncus in, venenatis ac, ante. Ut odio justo,",
+     "bbox": {
+      "x": 280.0920104980469,
+      "y": 466.3959655761719,
+      "w": 260.0279846191406,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "scelerisque vel, facilisis non, commodo a, pede. Cras nec massa sit amet tortor volutpat",
+     "bbox": {
+      "x": 72.0,
+      "y": 481.3959655761719,
+      "w": 468.09600830078125,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "varius.",
+     "bbox": {
+      "x": 72.0,
+      "y": 496.3959655761719,
+      "w": 33.33599853515625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "Donec lacinia, neque a luctus aliquet, pede massa imperdiet ante, at varius lorem",
+     "bbox": {
+      "x": 109.75199890136719,
+      "y": 496.3959655761719,
+      "w": 430.343994140625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "pede sed sapien. Fusce erat nibh, aliquet in, eleifend eget, commodo eget, erat. Fusce",
+     "bbox": {
+      "x": 72.0,
+      "y": 511.3959655761719,
+      "w": 468.0718994140625,
+      "h": 14.160003662109375
+     },
+     "confidence": null
+    },
+    {
+     "text": "consectetuer. Cras risus tortor, porttitor nec,",
+     "bbox": {
+      "x": 72.0,
+      "y": 526.39599609375,
+      "w": 234.9959716796875,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "tristique sed,",
+     "bbox": {
+      "x": 311.7959289550781,
+      "y": 526.39599609375,
+      "w": 67.69195556640625,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "convallis semper, eros. Fusce",
+     "bbox": {
+      "x": 384.2999267578125,
+      "y": 526.39599609375,
+      "w": 155.8199462890625,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "vulputate ipsum a mauris. Phasellus mollis. Curabitur sed urna. Aliquam nec sapien non",
+     "bbox": {
+      "x": 72.0,
+      "y": 541.39599609375,
+      "w": 468.072021484375,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "nibh",
+     "bbox": {
+      "x": 72.0,
+      "y": 556.39599609375,
+      "w": 21.996002197265625,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "pulvinar",
+     "bbox": {
+      "x": 99.7800064086914,
+      "y": 556.39599609375,
+      "w": 39.779991149902344,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "convallis.",
+     "bbox": {
+      "x": 145.343994140625,
+      "y": 556.39599609375,
+      "w": 46.896026611328125,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "Vivamus",
+     "bbox": {
+      "x": 197.98800659179688,
+      "y": 556.39599609375,
+      "w": 43.46403503417969,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "facilisis",
+     "bbox": {
+      "x": 247.24801635742188,
+      "y": 556.39599609375,
+      "w": 35.988006591796875,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "augue quis",
+     "bbox": {
+      "x": 289.03204345703125,
+      "y": 556.39599609375,
+      "w": 59.135986328125,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "quam. Proin",
+     "bbox": {
+      "x": 353.9759826660156,
+      "y": 556.39599609375,
+      "w": 65.1719970703125,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "cursus",
+     "bbox": {
+      "x": 424.9439697265625,
+      "y": 556.39599609375,
+      "w": 34.4400634765625,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "aliquet",
+     "bbox": {
+      "x": 465.1679992675781,
+      "y": 556.39599609375,
+      "w": 33.780029296875,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "metus.",
+     "bbox": {
+      "x": 504.7440490722656,
+      "y": 556.39599609375,
+      "w": 35.327972412109375,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "Suspendisse lacinia. Nulla at tellus ac turpis eleifend scelerisque. Maecenas a pede vitae",
+     "bbox": {
+      "x": 72.0,
+      "y": 571.39599609375,
+      "w": 468.0360107421875,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "enim commodo interdum. Donec odio. Sed sollicitudin dui vitae justo.",
+     "bbox": {
+      "x": 72.0,
+      "y": 586.39599609375,
+      "w": 357.40789794921875,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    },
+    {
+     "text": "Morbi elit nunc, facilisis a, mollis a, molestie at, lectus. Suspendisse eget mauris eu tellus",
+     "bbox": {
+      "x": 72.0,
+      "y": 616.39599609375,
+      "w": 468.09588623046875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "molestie",
+     "bbox": {
+      "x": 72.0,
+      "y": 631.39599609375,
+      "w": 42.88800048828125,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "cursus.",
+     "bbox": {
+      "x": 120.86400604248047,
+      "y": 631.39599609375,
+      "w": 37.77599334716797,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Duis ut",
+     "bbox": {
+      "x": 164.6280059814453,
+      "y": 631.39599609375,
+      "w": 38.63999938964844,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "magna at justo",
+     "bbox": {
+      "x": 209.25601196289062,
+      "y": 631.39599609375,
+      "w": 81.97201538085938,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "dignissim",
+     "bbox": {
+      "x": 297.2160339355469,
+      "y": 631.39599609375,
+      "w": 48.204010009765625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "condimentum.",
+     "bbox": {
+      "x": 351.3960266113281,
+      "y": 631.39599609375,
+      "w": 74.44802856445312,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "Cum sociis natoque",
+     "bbox": {
+      "x": 431.8320007324219,
+      "y": 631.39599609375,
+      "w": 108.19204711914062,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vivamus varius. Ut sit",
+     "bbox": {
+      "x": 72.0,
+      "y": 646.39599609375,
+      "w": 468.04803466796875,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "amet diam suscipit mauris ornare aliquam. Sed varius. Duis arcu. Etiam tristique massa",
+     "bbox": {
+      "x": 72.0,
+      "y": 661.39599609375,
+      "w": 468.095947265625,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "eget dui. Phasellus congue. Aenean est erat, tincidunt eget, venenatis quis, commodo at,",
+     "bbox": {
+      "x": 72.0,
+      "y": 676.39599609375,
+      "w": 468.0960693359375,
+      "h": 14.1600341796875
+     },
+     "confidence": null
+    },
+    {
+     "text": "quam.",
+     "bbox": {
+      "x": 72.0,
+      "y": 691.39599609375,
+      "w": 32.892005920410156,
+      "h": 14.15997314453125
+     },
+     "confidence": null
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "bbox": {
+      "x": 73.18800354003906,
+      "y": 79.68402099609375,
+      "w": 179.927978515625,
+      "h": 32.615966796875
+     },
+     "level": 1,
+     "text": "Sample PDF"
+    },
+    {
+     "kind": "heading",
+     "bbox": {
+      "x": 73.24199676513672,
+      "y": 119.14801025390625,
+      "w": 280.1159362792969,
+      "h": 16.25396728515625
+     },
+     "level": 2,
+     "text": "This is a simple PDF file. Fun fun fun."
+    },
+    {
+     "kind": "paragraph",
+     "bbox": {
+      "x": 71.94000244140625,
+      "y": 154.4320068359375,
+      "w": 468.00006103515625,
+      "h": 160.83599853515625
+     },
+     "level": null,
+     "text": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Phasellus facilisis odio sed mi. Curabitur suscipit. Nullam vel nisi. Etiam semper ipsum ut lectus. Proin aliquam, erat eget pharetra commodo, eros mi condimentum quam, sed commodo justo quam ut velit. Integer a erat. Cras laoreet ligula cursus enim. Aenean scelerisque velit et tellus. Vestibulum dictum aliquet sem. Nulla facilisi. Vestibulum accumsan ante vitae elit. Nulla erat dolor, blandit in, rutrum quis, semper pulvinar, enim. Nullam varius congue risus. Vivamus sollicitudin, metus ut interdum eleifend, nisi tellus pellentesque elit, tristique accumsan eros quam et risus. Suspendisse libero odio, mattis sit amet, aliquet eget, hendrerit vel, nulla. Sed vitae augue. Aliquam erat volutpat. Aliquam feugiat vulputate nisl. Suspendisse quis nulla pretium ante pretium mollis. Proin velit ligula, sagittis at, egestas a, pulvinar quis, nisl."
+    },
+    {
+     "kind": "paragraph",
+     "bbox": {
+      "x": 72.02400207519531,
+      "y": 334.4320068359375,
+      "w": 467.70001220703125,
+      "h": 116.0159912109375
+     },
+     "level": null,
+     "text": "Pellentesque sit amet lectus. Praesent pulvinar, nunc quis iaculis sagittis, justo quam lobortis tortor, sed vestibulum dui metus venenatis est. Nunc cursus ligula. Nulla facilisi. Phasellus ullamcorper consectetuer ante. Duis tincidunt, urna id condimentum luctus, nibh ante vulputate sapien, id sagittis massa orci ut enim. Pellentesque vestibulum convallis sem. Nulla consequat quam ut nisl. Nullam est. Curabitur tincidunt dapibus lorem. Proin velit turpis, scelerisque sit amet, iaculis nec, rhoncus ac, ipsum. Phasellus lorem arcu, feugiat eu, gravida eu, consequat molestie, ipsum. Nullam vel est ut ipsum volutpat feugiat. Aenean pellentesque."
+    },
+    {
+     "kind": "paragraph",
+     "bbox": {
+      "x": 72.02400207519531,
+      "y": 469.4320068359375,
+      "w": 467.81988525390625,
+      "h": 130.83599853515625
+     },
+     "level": null,
+     "text": "In mauris. Pellentesque dui nisi, iaculis eu, rhoncus in, venenatis ac, ante. Ut odio justo, scelerisque vel, facilisis non, commodo a, pede. Cras nec massa sit amet tortor volutpat varius. Donec lacinia, neque a luctus aliquet, pede massa imperdiet ante, at varius lorem pede sed sapien. Fusce erat nibh, aliquet in, eleifend eget, commodo eget, erat. Fusce consectetuer. Cras risus tortor, porttitor nec, tristique sed, convallis semper, eros. Fusce vulputate ipsum a mauris. Phasellus mollis. Curabitur sed urna. Aliquam nec sapien non nibh pulvinar convallis. Vivamus facilisis augue quis quam. Proin cursus aliquet metus. Suspendisse lacinia. Nulla at tellus ac turpis eleifend scelerisque. Maecenas a pede vitae enim commodo interdum. Donec odio. Sed sollicitudin dui vitae justo."
+    },
+    {
+     "kind": "paragraph",
+     "bbox": {
+      "x": 72.38400268554688,
+      "y": 619.2520141601562,
+      "w": 467.6039123535156,
+      "h": 86.0159912109375
+     },
+     "level": null,
+     "text": "Morbi elit nunc, facilisis a, mollis a, molestie at, lectus. Suspendisse eget mauris eu tellus molestie cursus. Duis ut magna at justo dignissim condimentum. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vivamus varius. Ut sit amet diam suscipit mauris ornare aliquam. Sed varius. Duis arcu. Etiam tristique massa eget dui. Phasellus congue. Aenean est erat, tincidunt eget, venenatis quis, commodo at, quam."
+    }
+   ]
+  }
+ ]
+}
