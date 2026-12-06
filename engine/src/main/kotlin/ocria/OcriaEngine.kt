@@ -25,7 +25,16 @@ class OcriaEngine(
         val sourceDpi: Double = 150.0,
         /** Pages are rendered at 250 DPI for OCR, matching LiteParse's ocria-nano default. */
         val targetDpi: Double = 250.0,
+        /**
+         * Longest side of the OCR render. A 12 MP phone photo at 72 dpi would otherwise be
+         * enlarged to ~14k px (a 780 MB int array); the detector only ever sees 1600 px and the
+         * adaptive pass at most 3200, so capping here costs no accuracy and prevents the OOM.
+         */
+        val maxRenderSide: Int = 3200,
     )
+
+    /** The rendered page and the DPI it actually ended up at (the cap can lower it). */
+    data class Rendered(val img: Img, val dpi: Double)
 
     /** A page's detector output, line crops and routing. */
     data class Detected(
@@ -36,20 +45,26 @@ class OcriaEngine(
         val route: Router.PageRoute,
     )
 
-    /** Render the page at the OCR DPI (LiteParse renders at 250 DPI for ocria-nano). */
-    fun render(img: Img): Img {
-        val f = config.targetDpi / config.sourceDpi
-        if (kotlin.math.abs(f - 1.0) < 1e-3) return img
-        return ImgOps.bilinear(img, Math.round(img.width * f).toInt(), Math.round(img.height * f).toInt())
+    /** Render the page at the OCR DPI, capped at [Config.maxRenderSide] on the long side. */
+    fun renderPage(img: Img): Rendered {
+        val byDpi = config.targetDpi / config.sourceDpi
+        val cap = config.maxRenderSide.toDouble() / maxOf(img.width, img.height)
+        val f = minOf(byDpi, cap)
+        val out = if (kotlin.math.abs(f - 1.0) < 1e-3) img
+        else ImgOps.bilinear(img, Math.round(img.width * f).toInt(), Math.round(img.height * f).toInt())
+        return Rendered(out, config.sourceDpi * f)
     }
+
+    fun render(img: Img): Img = renderPage(img).img
 
     /** Line boxes in page points (72/inch), the space the golden fixtures use. */
     fun detectLines(img: Img, timings: Timings): List<BBox> = detectPage(img, timings).boxes
 
     /** Detect, crop each line and route the page's script. */
     fun detectPage(img: Img, timings: Timings): Detected {
-        val rendered = timings.stage("render") { render(img) }
-        val toPage = 72.0 / config.targetDpi
+        val renderedPage = timings.stage("render") { renderPage(img) }
+        val rendered = renderedPage.img
+        val toPage = 72.0 / renderedPage.dpi
         val quads = timings.stage("det") { detector.detect(rendered, timings) }
         val boxes = quads.map { q ->
             val b = Geom.aabb(q)
