@@ -39,7 +39,18 @@ fun main(argv: Array<String>) {
     } else {
         val file = File(imagePath ?: die("--image is required"))
         val img = timings.stage("decode") { decode(file) }
-        val engine = OcriaEngine(models, OcriaEngine.Config(sourceDpi = sourceDpi))
+        val engine = OcriaEngine(models, runtime, OcriaEngine.Config(sourceDpi = sourceDpi))
+        if (a.has("--det")) {
+            val boxes = engine.detectLines(img, timings)
+            println(
+                "{\"fixture\":" + Json.raw(file.name) +
+                    ",\"detCount\":" + boxes.size +
+                    ",\"boxes\":" + Json.raw(boxes.map { listOf(it.x, it.y, it.w, it.h) }) +
+                    ",\"timings\":" + Json.raw(timings.snapshot()) + "}",
+            )
+            runtime.close()
+            return
+        }
         val doc = engine.parse(img, file.name, timings)
         json = "{\"fixture\":" + Json.raw(file.name) +
             ",\"image\":" + Json.obj("width" to img.width, "height" to img.height, "dpi" to sourceDpi) +

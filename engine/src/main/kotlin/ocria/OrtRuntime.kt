@@ -19,7 +19,7 @@ import java.nio.FloatBuffer
  * spin-waits there (1536x1536: 281 ms @1t, 163 ms @2t, 735 ms @4t, 2.2 s @8t).
  * One shared intra-op pool is used for every session, so the cap applies globally.
  */
-class OrtRuntime(requestedThreads: Int = 3) : AutoCloseable {
+class OrtRuntime(requestedThreads: Int = DEFAULT_THREADS) : AutoCloseable {
 
     val env: OrtEnvironment = OrtEnvironment.getEnvironment()
 
