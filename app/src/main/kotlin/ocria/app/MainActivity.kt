@@ -72,8 +72,16 @@ class MainActivity : Activity() {
     }
 
     private var lastInput: Input? = null
+    private var source: PageSource? = null
+    private var pageIndex = 0
+    private val docs = HashMap<Int, Doc>()
+    private lateinit var pageNav: LinearLayout
+    private lateinit var pageLabel: TextView
+    private lateinit var prevChip: TextView
+    private lateinit var nextChip: TextView
 
     private val threads = 2
+    private val maxRenderSide = 3200
     private val pickRequest = 42
 
     // ------------------------------------------------------------------ build
@@ -96,6 +104,7 @@ class MainActivity : Activity() {
                        Design.dp(this@MainActivity, 16), Design.dp(this@MainActivity, 32))
         }
         content.addView(buildPageCard())
+        content.addView(buildPageNav())
         content.addView(buildActions())
         content.addView(buildErrorCard())
         content.addView(buildResultSection())
@@ -282,7 +291,7 @@ class MainActivity : Activity() {
             setPadding(0, Design.dp(this@MainActivity, 8), 0, 0)
             isClickable = true
             isFocusable = true
-            setOnClickListener { lastInput?.let { process(it) } }
+            setOnClickListener { lastInput?.let { open(it) } }
         })
         return errorCard
     }
@@ -389,75 +398,130 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------- pipeline
 
-    private fun process(input: Input) {
+    /** Open a new document/photo, replacing whatever was on screen. */
+    private fun open(input: Input) {
         if (busy) return
-        busy = true
+        closeSource()
         lastInput = input
         errorCard.visibility = View.GONE
         renderState(State.Working)
-        stageLabel.text = "loading models"
-
+        stageLabel.text = "opening the file"
         Thread {
             try {
-                val rt = runtime ?: OrtRuntime(threads).also { runtime = it }
-                val m = models ?: Models(AssetModelSource(this), rt).also { models = it }
-                val decoded = decode(input)
-                pageBitmap = decoded.first
-                val engine = OcriaEngine(m, rt, OcriaEngine.Config(sourceDpi = decoded.third))
-                val timings = Timings()
-                val result = engine.parse(decoded.second, decoded.fourth, timings) { stage ->
-                    runOnUiThread { stageLabel.text = stage }
+                val src = when (input) {
+                    is Input.Asset -> PageSource.openAsset(this, input.path)
+                    is Input.Doc -> PageSource.open(this, input.uri)
                 }
-                doc = result
-                android.util.Log.i(
-                    "OCRiaNano",
-                    "parsed ${result.name} lines=${result.lines.size} blocks=${result.blocks.size} " +
-                        "tables=${result.tables.size} threads=$threads timings=${result.timings}",
-                )
-                runOnUiThread { showResult(result, decoded.first) }
+                runOnUiThread {
+                    source = src
+                    pageIndex = 0
+                    docs.clear()
+                    pageNav.visibility = if (src.pageCount > 1) View.VISIBLE else View.GONE
+                    syncPageNav()
+                    loadPage(0)
+                }
             } catch (t: Throwable) {
-                android.util.Log.e("OCRiaNano", "failed: ${t.message}", t)
+                android.util.Log.e("OCRiaNano", "open failed", t)
                 runOnUiThread { showError(t) }
-            } finally {
-                busy = false
             }
         }.start()
     }
 
-    /** (bitmap, image, source dpi, name) */
-    private fun decode(input: Input): Quadruple<Bitmap, Img, Double, String> {
-        val (bytes, name) = when (input) {
-            is Input.Asset -> assets.open(input.path).use { it.readBytes() } to input.path.substringAfterLast('/')
-            is Input.Doc -> contentResolver.openInputStream(input.uri)!!.use { it.readBytes() } to
-                (queryName(input.uri) ?: "document")
+    /** Render page [index] on a worker, parse it, and show it. Parsed pages are reused. */
+    private fun loadPage(index: Int) {
+        val src = source ?: return
+        if (index !in 0 until src.pageCount || busy) return
+
+        docs[index]?.let { cached ->
+            busy = true
+            renderState(State.Working)
+            stageLabel.text = "rendering page ${index + 1}"
+            Thread {
+                try {
+                    val (bmp, _) = src.render(index, maxRenderSide)
+                    runOnUiThread {
+                        pageIndex = index
+                        showResult(cached, bmp)
+                        busy = false
+                    }
+                } catch (t: Throwable) {
+                    runOnUiThread { showError(t); busy = false }
+                }
+            }.start()
+            return
         }
-        return if (name.endsWith(".pdf", true)) {
-            val bmp = pdfPageToBitmap(bytes)
-            Quadruple(bmp, bmpToImg(bmp), 250.0, name)
-        } else {
-            val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: error("unreadable image")
-            Quadruple(bmp, bmpToImg(bmp), ImageDpi.detect(bytes), name)
-        }
+
+        busy = true
+        renderState(State.Working)
+        stageLabel.text = "rendering page ${index + 1} of ${src.pageCount}"
+        Thread {
+            try {
+                val (bmp, dpi) = src.render(index, maxRenderSide)
+                val rt = runtime ?: OrtRuntime(threads).also { runtime = it }
+                val m = models ?: Models(AssetModelSource(this), rt).also { models = it }
+                val engine = OcriaEngine(
+                    m, rt,
+                    OcriaEngine.Config(sourceDpi = dpi, maxRenderSide = maxRenderSide),
+                )
+                val timings = Timings()
+                val name = if (src.pageCount > 1) "${src.name} · page ${index + 1}" else src.name
+                val result = engine.parse(bmpToImg(bmp), name, timings) { stage ->
+                    runOnUiThread { stageLabel.text = stage }
+                }
+                docs[index] = result
+                android.util.Log.i(
+                    "OCRiaNano",
+                    "parsed $name lines=${result.lines.size} blocks=${result.blocks.size} " +
+                        "tables=${result.tables.size} threads=$threads timings=${result.timings}",
+                )
+                runOnUiThread {
+                    pageIndex = index
+                    showResult(result, bmp)
+                    busy = false
+                }
+            } catch (t: Throwable) {
+                android.util.Log.e("OCRiaNano", "page failed", t)
+                runOnUiThread { showError(t); busy = false }
+            }
+        }.start()
     }
 
-    private data class Quadruple<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
+    private fun closeSource() {
+        runCatching { source?.close() }
+        source = null
+        docs.clear()
+        pageBitmap?.recycle()
+        pageBitmap = null
+        overlay.clear()
+    }
 
-    /** Android's own PdfRenderer at 250 dpi; the bytes are copied so the descriptor is seekable. */
-    private fun pdfPageToBitmap(bytes: ByteArray): Bitmap {
-        val tmp = java.io.File(cacheDir, "page.pdf").apply { writeBytes(bytes) }
-        val pfd = ParcelFileDescriptor.open(tmp, ParcelFileDescriptor.MODE_READ_ONLY)
-        PdfRenderer(pfd).use { renderer ->
-            require(renderer.pageCount > 0) { "the PDF has no pages" }
-            renderer.openPage(0).use { page ->
-                val scale = 250.0 / 72.0
-                val w = (page.width * scale).toInt().coerceAtLeast(1)
-                val h = (page.height * scale).toInt().coerceAtLeast(1)
-                val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                bmp.eraseColor(Color.WHITE)
-                page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
-                return bmp
-            }
+    private fun syncPageNav() {
+        val count = source?.pageCount ?: 1
+        pageLabel.text = if (count > 1) "page ${pageIndex + 1} of $count" else ""
+        prevChip.isEnabled = pageIndex > 0 && !busy
+        nextChip.isEnabled = pageIndex < count - 1 && !busy
+        prevChip.alpha = if (prevChip.isEnabled) 1f else 0.4f
+        nextChip.alpha = if (nextChip.isEnabled) 1f else 0.4f
+    }
+
+    private fun buildPageNav(): View {
+        prevChip = Chip(this, "‹ previous") { loadPage(pageIndex - 1) }
+        nextChip = Chip(this, "next ›") { loadPage(pageIndex + 1) }
+        pageLabel = TextView(this).apply {
+            text = ""
+            style(12f, palette.muted, Design.medium)
+            gravity = Gravity.CENTER
         }
+        pageNav = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            setPadding(0, Design.dp(this@MainActivity, 10), 0, 0)
+            addView(prevChip)
+            addView(pageLabel, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(nextChip)
+        }
+        return pageNav
     }
 
     private fun bmpToImg(bmp: Bitmap): Img {
@@ -468,22 +532,25 @@ class MainActivity : Activity() {
         return Img(w, h, px)
     }
 
+    // ------------------------------------------------------------------ result
+
     private fun showResult(d: Doc, bmp: Bitmap) {
+        if (pageBitmap != null && pageBitmap !== bmp) runCatching { pageBitmap?.recycle() }
+        pageBitmap = bmp
         overlay.setPage(bmp, d.pageWidth, d.pageHeight, d.lines)
-        RunReport.write(this, d, threads)?.let { path ->
-            Toast.makeText(this, "Run report: $path", Toast.LENGTH_LONG).show()
-        }
         pageSizeChip.text = "${d.pageWidth.toInt()} × ${d.pageHeight.toInt()} pt"
         syncBoxesChip()
         renderInstrument(d)
         renderState(if (d.lines.isEmpty()) State.EmptyResult else State.Ready)
         renderResult()
+        syncPageNav()
+        RunReport.write(this, d, threads)
     }
 
     private fun showError(t: Throwable) {
         RunReport.failure(this, t.message ?: t.javaClass.simpleName)
         errorText.text = buildString {
-            append("Could not parse this page. ")
+            append("Could not read this page. ")
             append(t.message ?: t.javaClass.simpleName)
         }
         renderState(State.Failed)
@@ -493,13 +560,14 @@ class MainActivity : Activity() {
         instrument.removeAllViews()
         val t = d.timings
         val total = listOf("det", "crop", "router", "recognize", "project", "layoutnet").sumOf { t[it] ?: 0.0 }
-        fun chip(label: String) {
+        fun chip(label: String, mono: Boolean = true) {
             instrument.addView(Chip(this, label).apply {
                 background = Design.fill(palette.codeSurface, Design.dp(this@MainActivity, 999))
                 setTextColor(palette.ink)
-                typeface = Design.mono
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                .apply { marginEnd = Design.dp(this@MainActivity, 6) })
+                if (mono) typeface = Design.mono
+            }, LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply { marginEnd = Design.dp(this@MainActivity, 6) })
         }
         chip("${"%.2f".format(total / 1000.0)} s")
         t["det"]?.let { chip("det ${"%.2f".format(it / 1000.0)}") }
@@ -508,7 +576,7 @@ class MainActivity : Activity() {
         chip("${d.lines.size} lines")
         if (d.tables.isNotEmpty()) chip("${d.tables.size} table")
         if (d.blocks.isNotEmpty()) chip("${d.blocks.size} blocks")
-        if (d.flip) chip("turned upright")
+        if (d.flip) chip("turned upright", mono = false)
     }
 
     private fun renderResult() {
@@ -521,8 +589,7 @@ class MainActivity : Activity() {
         }
         when (tab) {
             0 -> {
-                val formatted: Spanned = ResultFormatter.format(this, d.markdown, palette)
-                resultText.text = formatted
+                resultText.text = ResultFormatter.format(this, d.markdown, palette)
                 resultText.typeface = Design.sans
                 resultText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
             }
@@ -568,7 +635,7 @@ class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == pickRequest && resultCode == RESULT_OK) {
-            data?.data?.let { process(Input.Doc(it)) }
+            data?.data?.let { open(Input.Doc(it)) }
         }
     }
 
@@ -578,15 +645,7 @@ class MainActivity : Activity() {
             "pdf" -> "samples/sample.pdf"
             else -> "samples/receipt-scan.png"
         }
-        process(Input.Asset(path))
-    }
-
-    private fun queryName(uri: Uri): String? {
-        val cursor = contentResolver.query(uri, null, null, null, null) ?: return null
-        cursor.use {
-            val idx = it.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
-            return if (idx >= 0 && it.moveToFirst()) it.getString(idx) else null
-        }
+        open(Input.Asset(path))
     }
 
     /** Automation hook: `am start --es sample receipt|table|pdf` runs a sample on launch. */
@@ -601,6 +660,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        closeSource()
         runCatching { models?.close() }
         runCatching { runtime?.close() }
     }
