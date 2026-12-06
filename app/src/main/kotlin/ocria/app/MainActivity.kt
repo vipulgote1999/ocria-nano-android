@@ -200,16 +200,14 @@ class MainActivity : Activity() {
     private fun runImage(bytes: ByteArray, name: String) {
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: error("unreadable image $name")
         pageBitmap = bmp
-        val dpi = dpiOf(name)
+        // the page size LiteParse assigns depends on the DPI the file declares (default 150)
+        val dpi = ocria.ImageDpi.detect(bytes)
         runPipeline(bmpToImg(bmp), name, dpi)
     }
 
     private fun runPdf(bytes: ByteArray, name: String) {
         runPipeline(pdfPageToImg(bytes), name, 250.0)
     }
-
-    /** Images are treated as 150 DPI unless the fixture name says otherwise (LiteParse's default). */
-    private fun dpiOf(name: String): Double = if (name.contains("receipt")) 72.0 else 150.0
 
     // ---------------------------------------------------------------- pipeline
 

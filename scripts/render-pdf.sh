@@ -12,6 +12,6 @@ import pypdfium2 as pdfium
 doc = pdfium.PdfDocument('$PDF')
 page = doc[$PAGE - 1]
 img = page.render(scale=250/72).to_pil()
-img.save('$OUT')
+img.save('$OUT', dpi=(250, 250))
 print('rendered', '$OUT', img.size)
 PY"

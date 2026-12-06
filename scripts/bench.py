@@ -8,7 +8,7 @@ REPS = 3
 
 def run(fixture, dpi, threads):
     p = subprocess.run([f"{ROOT}/scripts/run-harness.sh", "--image", f"{ROOT}/fixtures/{fixture}",
-                        "--dpi", str(dpi), "--threads", str(threads)], capture_output=True, text=True)
+                        "--threads", str(threads)], capture_output=True, text=True)
     if p.returncode != 0:
         print(p.stderr[-800:]); sys.exit(1)
     return json.loads(p.stdout)["result"]

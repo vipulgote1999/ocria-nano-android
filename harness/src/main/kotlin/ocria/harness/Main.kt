@@ -21,7 +21,7 @@ fun main(argv: Array<String>) {
     val modelsDir = File(a.get("--models", "models"))
     val imagePath = a.getOrNull("--image")
     val threads = a.get("--threads", "3").toInt()
-    val sourceDpi = a.get("--dpi", "150").toDouble()
+    val explicitDpi = a.getOrNull("--dpi")?.toDouble()
     val out = a.getOrNull("--out")
 
     val timings = Timings()
@@ -38,7 +38,9 @@ fun main(argv: Array<String>) {
         )
     } else {
         val file = File(imagePath ?: die("--image is required"))
-        val img = timings.stage("decode") { decode(file) }
+        val bytes = file.readBytes()
+        val sourceDpi = explicitDpi ?: ocria.ImageDpi.detect(bytes)
+        val img = timings.stage("decode") { decode(bytes) }
         val engine = OcriaEngine(models, runtime, OcriaEngine.Config(sourceDpi = sourceDpi))
         if (a.has("--det")) {
             val boxes = engine.detectLines(img, timings)
@@ -67,9 +69,8 @@ fun main(argv: Array<String>) {
     runtime.close()
 }
 
-private fun decode(file: File): Img {
-    require(file.isFile) { "no such fixture: $file" }
-    val bi = ImageIO.read(file) ?: error("unreadable image: $file")
+private fun decode(bytes: ByteArray): Img {
+    val bi = ImageIO.read(java.io.ByteArrayInputStream(bytes)) ?: error("unreadable image")
     val w = bi.width
     val h = bi.height
     val rgb = IntArray(w * h)

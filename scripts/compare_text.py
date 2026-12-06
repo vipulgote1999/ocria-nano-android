@@ -4,9 +4,9 @@ import json, subprocess, sys, os, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXTURES = [
-    ("receipt-scan.png", "receipt-scan", 72.0),
-    ("scanned-table.jpg", "scanned-table", 150.0),
-    ("sample-page1.png", "sample", 250.0),
+    ("receipt-scan.png", "receipt-scan", None),
+    ("scanned-table.jpg", "scanned-table", None),
+    ("sample-page1.png", "sample", 250.0)  # already rendered at 250 dpi,
 ]
 
 def norm(s):
@@ -63,7 +63,7 @@ def golden_lines(items):
 
 def run(fixture, dpi):
     p = subprocess.run([f"{ROOT}/scripts/run-harness.sh", "--image", f"{ROOT}/fixtures/{fixture}",
-                        "--dpi", str(dpi), "--threads", "2"], capture_output=True, text=True)
+                        "--threads", "2"], capture_output=True, text=True)
     if p.returncode != 0:
         print(p.stderr[-1500:]); sys.exit(1)
     return json.loads(p.stdout)

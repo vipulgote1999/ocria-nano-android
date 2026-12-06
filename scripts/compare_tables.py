@@ -13,7 +13,7 @@ def tokens(s):
 
 def main():
     p = subprocess.run([f"{ROOT}/scripts/run-harness.sh", "--image",
-                        f"{ROOT}/fixtures/scanned-table.jpg", "--dpi", "150", "--threads", "2"],
+                        f"{ROOT}/fixtures/scanned-table.jpg", "--threads", "2"],
                        capture_output=True, text=True)
     if p.returncode != 0:
         print(p.stderr[-1500:]); sys.exit(1)
