@@ -50,11 +50,13 @@ data class Doc(
     val lines: List<TextLine>,
     val blocks: List<Block>,
     val timings: Map<String, Double>,
+    val flip: Boolean = false,
 ) {
     fun toJson(): String = Json.obj(
         "name" to name,
         "page" to mapOf("width" to pageWidth, "height" to pageHeight),
         "markdown" to markdown,
+        "flip" to flip,
         "lines" to lines.map {
             mapOf(
                 "text" to it.text,
