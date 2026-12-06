@@ -15,6 +15,11 @@ class OcriaEngine(
     private val detector = Detector(models.det, rt.env, models.detThreshold, models.detMerge)
     private val router = Router(models.router, rt.env)
 
+    private companion object {
+        /** A reading this confident is a real reading, not another script's junk. */
+        const val KEEP_CONF = 0.75
+    }
+
     data class Config(
         /** DPI Android reports for the input bitmap; 150 is LiteParse's default for images. */
         val sourceDpi: Double = 150.0,
@@ -61,22 +66,69 @@ class OcriaEngine(
 
         val det = detectPage(img, timings)
         val routed = if (det.route.flip) det.crops.map { PageOps.rot90(it, 2) } else det.crops
-        val lines = det.boxes.mapIndexed { i, b ->
-            TextLine("", b, null, Router.GROUPS[det.route.groups[i]])
+        val reads = arrayOfNulls<Recognizer.Read>(routed.size)
+
+        timings.stage("recognize") {
+            for (g in Router.GROUPS.indices) {
+                val idx = routed.indices.filter { det.route.groups[it] == g }
+                if (idx.isEmpty()) continue
+                val out = models.recognizerFor(Router.GROUPS[g]).read(idx.map { routed[it] })
+                for ((k, i) in idx.withIndex()) reads[i] = out[k]
+            }
+            // The page's recogniser also reads the lines routed elsewhere: an off-script reading
+            // has to win clearly (KEEP_CONF 0.75 and mostly that script) to stand.
+            val dom = dominantGroup(det.route.groups)
+            val odd = routed.indices.filter { det.route.groups[it] != dom }
+            if (dom >= 0 && odd.isNotEmpty()) {
+                val again = models.recognizerFor(Router.GROUPS[dom]).read(odd.map { routed[it] })
+                for ((k, i) in odd.withIndex()) {
+                    val mine = reads[i] ?: continue
+                    val g = det.route.groups[i]
+                    val routedOk = mine.confidence >= KEEP_CONF &&
+                        Filters.scriptChars(g, mine.text) >= 2 &&
+                        Filters.scriptChars(g, mine.text) > Filters.latinLetters(mine.text)
+                    val replace = !routedOk &&
+                        (mine.confidence < again[k].confidence + 0.1 || Filters.scriptChars(g, mine.text) < 3)
+                    if (replace) reads[i] = again[k]
+                }
+            }
         }
-        timings.stage("recognize") { }
-        timings.stage("project") { }
+
+        // reading filters: junk boxes and empty readings are dropped, table symbols are kept
+        val kept = ArrayList<TextLine>(det.boxes.size)
+        for (i in det.boxes.indices) {
+            val r = reads[i] ?: continue
+            val text = Filters.cleanLatin(r.text).trim()
+            if (text.isEmpty()) continue
+            val symbol = Filters.isTableSymbol(text, r.confidence) &&
+                Filters.sitsInTextRow(det.boxes[i], det.boxes)
+            if (Filters.isJunk(text, r.confidence) && !symbol) continue
+            kept.add(TextLine(text, det.boxes[i], r.confidence, Router.GROUPS[det.route.groups[i]]))
+        }
+
+        val ordered = timings.stage("project") { Projection.readingOrder(kept) }
+        val markdown = Projection.toMarkdown(ordered)
 
         return Doc(
             name = name,
             pageWidth = pageWidth,
             pageHeight = pageHeight,
-            markdown = "",
-            lines = lines,
+            markdown = markdown,
+            lines = ordered,
             blocks = emptyList(),
             timings = timings.snapshot(),
             flip = det.route.flip,
         )
+    }
+
+    /** The group most lines were routed to (ties go to the lower index), or -1 for no lines. */
+    private fun dominantGroup(groups: List<Int>): Int {
+        if (groups.isEmpty()) return -1
+        val counts = IntArray(4)
+        for (g in groups) if (g in 0..3) counts[g]++
+        var best = 0
+        for (g in 1 until 4) if (counts[g] > counts[best]) best = g
+        return best
     }
 
     override fun close() {

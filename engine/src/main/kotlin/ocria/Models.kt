@@ -9,7 +9,7 @@ import java.io.File
  * Layout matches the Hugging Face repository `llamaindex/OCRia-nano-1`
  * (`scripts/fetch-models.sh` copies it into `models/`).
  */
-class Models(dir: File, rt: OrtRuntime, timings: Timings = Timings()) : AutoCloseable {
+class Models(dir: File, private val rt: OrtRuntime, timings: Timings = Timings()) : AutoCloseable {
 
     private val dir = dir.also { require(it.isDirectory) { "model dir missing: $it" } }
 
@@ -61,11 +61,20 @@ class Models(dir: File, rt: OrtRuntime, timings: Timings = Timings()) : AutoClos
 
     fun file(name: String): File = File(dir, name)
 
+    private val recognizers = HashMap<String, Recognizer>()
+
     fun recognizer(script: String): Pair<OrtSession, List<String>> = when (script) {
         "cjk" -> recCjk to charsets.getValue("cjk")
         "rtl" -> recRtl to charsets.getValue("rtl")
         "world" -> recWorld to charsets.getValue("world")
         else -> recLatin to charsets.getValue("latin")
+    }
+
+    /** Cached recogniser for a router group ("latin", "cjk", "rtl", "world"). */
+    fun recognizerFor(script: String): Recognizer = recognizers.getOrPut(script) {
+        val (session, chars) = recognizer(script)
+        val visualRtl = script == "rtl"
+        Recognizer(session, rt.env, chars, visualRtl)
     }
 
     /** Input/output signatures, for the harness `--describe` output. */
