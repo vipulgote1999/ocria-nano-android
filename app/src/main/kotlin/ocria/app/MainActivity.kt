@@ -116,6 +116,7 @@ class MainActivity : Activity() {
         }
 
         renderState(State.Idle)
+        RunReport.launch(this)
         handleIntentExtras(intent)
     }
 
@@ -480,6 +481,7 @@ class MainActivity : Activity() {
     }
 
     private fun showError(t: Throwable) {
+        RunReport.failure(this, t.message ?: t.javaClass.simpleName)
         errorText.text = buildString {
             append("Could not parse this page. ")
             append(t.message ?: t.javaClass.simpleName)
