@@ -16,7 +16,8 @@ APK needs no Termux, no proot and no network at runtime.
 |---|---|
 | `engine/src/main/kotlin/ocria/` | The port: `Detector`, `Router`, `Recognizer`, `TableDecode`, `LayoutNet`, filters, projection |
 | `harness/src/main/kotlin/ocria/harness/` | Headless runner: fixture in, result JSON out (no UI) |
-| `app/src/main/kotlin/ocria/app/` | Android UI: picker + bundled samples, box overlay, Markdown/Text/JSON tabs, timings |
+| `app/src/main/kotlin/ocria/app/` | Android UI: the bench — page card with box overlay, staged progress, Markdown/Text/JSON result, instrument strip, run report |
+| `DESIGN.md` | Design contract for the UI: audience, states, tokens, what was deliberately not done |
 | `fixtures/` | Three parity pages and the golden reference JSON from native LiteParse |
 | `reports/` | Generated parity + benchmark report (`scripts/report.py`) |
 | `scripts/` | `fetch-ort.sh`, `fetch-models.sh`, `build-jvm.sh`, `build-apk.sh`, `gen-golden.sh`, `compare_*.py`, `bench.py`, `report.py` |
@@ -112,8 +113,20 @@ am start -a android.intent.action.VIEW -d "file:///sdcard/Download/ocria-nano.ap
          -t "application/vnd.android.package-archive"
 ```
 
-The app logs one line per parse: `logcat -s OCRiaNano` shows lines/blocks/tables, thread count and
-per-stage timings.
+The app logs one line per parse (`logcat -s OCRiaNano`) **and** writes a run report through
+MediaStore to `Download/OCRia/run-<timestamp>.json`: device, thread count, page, per-stage timings
+and line/table/block counts. That report is the on-device evidence when the Termux shell cannot read
+another app's logcat (`READ_LOGS` is not granted) — see `DESIGN.md` and the limitations below.
+
+Automation hook: `am start -n ocria.app/.MainActivity --es sample receipt|table|pdf` runs a sample
+on launch, and `--ez boxes false` starts with the box layer off.
+
+### UI
+
+Light and dark palettes, one accent hue, a 4-10-16 radius scale, 40 dp minimum touch targets,
+cross-faded states (idle / working with the engine's stage label / result / empty result / error),
+selectable result text, and a copy action per tab. The page is drawn with semantic boxes: accent for
+a confident reading, caution under 0.75 confidence; double-tap toggles the layer.
 
 ## What is *not* ported
 
@@ -131,6 +144,9 @@ Documented approximations, all of which leave the parity numbers above inside th
   homoglyph cleaning is limited to ASCII/Latin.
 - Not implemented at all: Tesseract fallback, worker pools, DOCX/XLSX/PPTX conversion,
   header/footer stripping, table figures/images.
+- The UI was written and compiled on the device but **not rendered for review**: the Termux shell
+  cannot capture another app's screen (`screencap` is denied), so layout and typography have not
+  been visually verified by the author. Treat the visual result as a first pass to critique.
 
 ## Licences
 

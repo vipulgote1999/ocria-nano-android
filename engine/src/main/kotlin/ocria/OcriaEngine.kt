@@ -60,14 +60,25 @@ class OcriaEngine(
         return Detected(rendered, quads, boxes, crops, route)
     }
 
-    fun parse(img: Img, name: String, timings: Timings): Doc {
+    /**
+     * Parse one page. `onStage` receives short stage labels ("detecting lines", "reading text",
+     * "building tables") so a UI can say what the model is doing instead of showing a dead spinner.
+     */
+    fun parse(
+        img: Img,
+        name: String,
+        timings: Timings,
+        onStage: ((String) -> Unit)? = null,
+    ): Doc {
         val pageWidth = img.width * 72.0 / config.sourceDpi
         val pageHeight = img.height * 72.0 / config.sourceDpi
 
+        onStage?.invoke("detecting lines")
         val det = detectPage(img, timings)
         val routed = if (det.route.flip) det.crops.map { PageOps.rot90(it, 2) } else det.crops
         val reads = arrayOfNulls<Recognizer.Read>(routed.size)
 
+        onStage?.invoke("reading text")
         timings.stage("recognize") {
             for (g in Router.GROUPS.indices) {
                 val idx = routed.indices.filter { det.route.groups[it] == g }
@@ -124,6 +135,7 @@ class OcriaEngine(
         val tables = ArrayList<TableDecode.Grid>()
         val tableUnits = HashMap<Int, Int>()
         if (ordered.size >= 2) {
+            onStage?.invoke("building tables")
             timings.stage("layoutnet") {
                 val units = ordered.map {
                     LayoutNet.Unit(
