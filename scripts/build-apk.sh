@@ -8,7 +8,7 @@ ANDROID_JAR="${ANDROID_JAR:-$ROOT/third_party/android/android.jar}"
 ORT="$ROOT/third_party/ort"
 KOTLIN_LIB="${KOTLIN_LIB:-/data/data/com.termux/files/usr/opt/kotlin/lib}"
 PKG="ocria.app"
-VER="1.0"
+VER="${VER:-0.1.0}"
 
 [ -f "$ANDROID_JAR" ] || { echo "missing $ANDROID_JAR (download Sable android-platforms android-33)"; exit 1; }
 [ -f "$ORT/classes.jar" ] || "$ROOT/scripts/fetch-ort.sh"
