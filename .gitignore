@@ -1,0 +1,21 @@
+# downloaded / binary artifacts (fetched by scripts/)
+third_party/ort/
+models/
+*.aar
+*.jar
+*.onnx
+*.bin
+
+# build output
+build/
+out/
+*.apk
+*.idsig
+*.dex
+*.class
+*.keystore
+
+# tooling
+.gradle/
+.kotlin/
+*.log
