@@ -106,7 +106,18 @@ class OcriaEngine(
             kept.add(TextLine(text, det.boxes[i], r.confidence, Router.GROUPS[det.route.groups[i]]))
         }
 
-        val ordered = timings.stage("project") { Projection.readingOrder(kept) }
+        val ordered = timings.stage("project") {
+            if (det.route.flip) {
+                // an upside-down page reads bottom-to-top in image space: order the lines in
+                // their own reading frame, then hand back the original boxes for the overlay
+                val flipped = kept.map {
+                    it.copy(bbox = BBox(pageWidth - it.bbox.right, pageHeight - it.bbox.bottom, it.bbox.w, it.bbox.h))
+                }
+                Projection.readingOrderIndexes(flipped).map { kept[it] }
+            } else {
+                Projection.readingOrder(kept)
+            }
+        }
 
         // LayoutNet: tables and the 13 layout classes over the same units
         var blocks: List<Block> = emptyList()

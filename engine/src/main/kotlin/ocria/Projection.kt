@@ -25,24 +25,28 @@ object Projection {
     }
 
     /** Lines in reading order: rows top to bottom, each row left to right. */
-    fun readingOrder(lines: List<TextLine>): List<TextLine> {
-        if (lines.size < 2) return lines
+    fun readingOrder(lines: List<TextLine>): List<TextLine> =
+        readingOrderIndexes(lines).map { lines[it] }
+
+    /** The permutation that puts `lines` in reading order. */
+    fun readingOrderIndexes(lines: List<TextLine>): List<Int> {
+        if (lines.size < 2) return lines.indices.toList()
         val h = medianHeight(lines)
-        val sorted = lines.sortedBy { it.bbox.y + it.bbox.h / 2 }
-        val rows = ArrayList<MutableList<TextLine>>()
+        val sorted = lines.indices.sortedBy { lines[it].bbox.y + lines[it].bbox.h / 2 }
+        val rows = ArrayList<MutableList<Int>>()
         var rowCentre = 0.0
-        for (l in sorted) {
-            val cy = l.bbox.y + l.bbox.h / 2
+        for (i in sorted) {
+            val cy = lines[i].bbox.y + lines[i].bbox.h / 2
             val current = rows.lastOrNull()
             if (current != null && kotlin.math.abs(cy - rowCentre) <= ROW_SLACK * h) {
-                current.add(l)
-                rowCentre = current.sumOf { it.bbox.y + it.bbox.h / 2 } / current.size
+                current.add(i)
+                rowCentre = current.sumOf { lines[it].bbox.y + lines[it].bbox.h / 2 } / current.size
             } else {
-                rows.add(mutableListOf(l))
+                rows.add(mutableListOf(i))
                 rowCentre = cy
             }
         }
-        return rows.flatMap { it.sortedBy { line -> line.bbox.x } }
+        return rows.flatMap { row -> row.sortedBy { lines[it].bbox.x } }
     }
 
     /** Consecutive rows fold into a paragraph while they stay aligned and tightly spaced. */
