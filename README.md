@@ -150,6 +150,7 @@ Documented approximations, all of which leave the parity numbers above inside th
 
 ## Licences
 
+- This repository is Apache-2.0 (see `LICENSE` and `NOTICE`).
 - The ported pipeline logic is a translation of LiteParse, © LlamaIndex, Apache-2.0.
 - OCRia-nano-1 weights are under the OCRia-nano-1 Model License (OpenRAIL-M based): personal and
   research use; commercial use needs a licence from LlamaIndex above their revenue thresholds and

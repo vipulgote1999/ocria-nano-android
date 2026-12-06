@@ -1,0 +1,24 @@
+ocria-android
+Copyright 2026 the ocria-android contributors
+
+This product includes software ported from LiteParse
+(https://github.com/run-llama/liteparse), Copyright LlamaIndex, licensed under
+the Apache License, Version 2.0. The Kotlin sources under engine/ are a manual
+translation of LiteParse's Rust pipeline (detector post-processing, script
+router, CTC recognition, reading filters, layout/table decoding); their
+algorithms and constants are taken from that project.
+
+The OCRia-nano-1 model weights are NOT part of this repository and are not
+covered by the Apache License. They are released by LlamaIndex under the
+OCRia-nano-1 Model License (based on AI Pubs Open RAIL-M); see
+https://huggingface.co/llamaindex/OCRia-nano-1 . `scripts/fetch-models.sh`
+downloads them; using them means accepting that licence.
+
+ONNX Runtime is Copyright Microsoft, MIT licensed
+(https://github.com/microsoft/onnxruntime), and is fetched from Maven by
+`scripts/fetch-ort.sh`.
+
+The parity fixtures under fixtures/ come from the Apache-2.0 LiteParse
+repository (an excerpt of Apple's public FY2024 Form 10-K and the project's
+test documents); the golden JSON under fixtures/golden/ was generated on this
+device by running LiteParse.
