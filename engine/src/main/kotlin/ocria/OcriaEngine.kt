@@ -107,7 +107,39 @@ class OcriaEngine(
         }
 
         val ordered = timings.stage("project") { Projection.readingOrder(kept) }
-        val markdown = Projection.toMarkdown(ordered)
+
+        // LayoutNet: tables and the 13 layout classes over the same units
+        var blocks: List<Block> = emptyList()
+        val tables = ArrayList<TableDecode.Grid>()
+        val tableUnits = HashMap<Int, Int>()
+        if (ordered.size >= 2) {
+            timings.stage("layoutnet") {
+                val units = ordered.map {
+                    LayoutNet.Unit(
+                        doubleArrayOf(it.bbox.x, it.bbox.y, it.bbox.right, it.bbox.bottom),
+                        it.text,
+                        it.bbox.h,
+                    )
+                }
+                val logits = models.layoutNet.run(
+                    units, pageWidth to pageHeight, det.rendered, config.targetDpi / 72.0,
+                )
+                if (logits != null) {
+                    for (g in TableDecode.decodeTables(units, logits)) {
+                        val grid = TableDecode.decodeGrid(units, g, logits)
+                        if (grid.cells.size >= 2) {
+                            tables.add(grid)
+                            for (u in g) tableUnits.putIfAbsent(u, tables.size - 1)
+                        }
+                    }
+                    blocks = models.layoutNet.blocks(units, logits).map {
+                        Block(it.kind, it.bbox, it.text)
+                    }
+                }
+            }
+        }
+
+        val markdown = buildMarkdown(ordered, tables, tableUnits)
 
         return Doc(
             name = name,
@@ -115,10 +147,50 @@ class OcriaEngine(
             pageHeight = pageHeight,
             markdown = markdown,
             lines = ordered,
-            blocks = emptyList(),
+            blocks = blocks,
             timings = timings.snapshot(),
             flip = det.route.flip,
+            tables = tables.map { g ->
+                (0 until g.nRows).map { r ->
+                    (0 until g.nCols).map { q ->
+                        g.cells.firstOrNull { it.r0 == r && it.c0 == q }?.text ?: ""
+                    }
+                }
+            },
         )
+    }
+
+    /** Paragraphs in reading order, with each table emitted where its first line sits. */
+    private fun buildMarkdown(
+        ordered: List<TextLine>,
+        tables: List<TableDecode.Grid>,
+        tableUnits: Map<Int, Int>,
+    ): String {
+        if (tables.isEmpty()) return Projection.toMarkdown(ordered)
+        val sb = StringBuilder()
+        val pending = ArrayList<TextLine>()
+        fun flush() {
+            if (pending.isEmpty()) return
+            if (sb.isNotEmpty()) sb.append("\n\n")
+            sb.append(Projection.toMarkdown(pending))
+            pending.clear()
+        }
+        val emitted = BooleanArray(tables.size)
+        for ((i, line) in ordered.withIndex()) {
+            val t = tableUnits[i]
+            if (t == null) {
+                pending.add(line)
+            } else {
+                flush()
+                if (!emitted[t]) {
+                    emitted[t] = true
+                    if (sb.isNotEmpty()) sb.append("\n\n")
+                    sb.append(TableDecode.toMarkdown(tables[t]))
+                }
+            }
+        }
+        flush()
+        return sb.toString()
     }
 
     /** The group most lines were routed to (ties go to the lower index), or -1 for no lines. */

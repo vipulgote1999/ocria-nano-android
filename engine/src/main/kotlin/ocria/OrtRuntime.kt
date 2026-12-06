@@ -41,6 +41,9 @@ class OrtRuntime(requestedThreads: Int = DEFAULT_THREADS) : AutoCloseable {
         return env.createSession(file.absolutePath, options).also { sessions.add(it) }
     }
 
+    fun session(bytes: ByteArray): OrtSession =
+        env.createSession(bytes, options).also { sessions.add(it) }
+
     fun float(values: FloatArray, vararg shape: Long): OnnxTensor =
         OnnxTensor.createTensor(env, FloatBuffer.wrap(values), shape)
 

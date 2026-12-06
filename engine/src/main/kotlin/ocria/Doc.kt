@@ -51,6 +51,8 @@ data class Doc(
     val blocks: List<Block>,
     val timings: Map<String, Double>,
     val flip: Boolean = false,
+    /** Reconstructed tables, one list of rows of cell texts each. */
+    val tables: List<List<List<String>>> = emptyList(),
 ) {
     fun toJson(): String = Json.obj(
         "name" to name,
@@ -65,6 +67,7 @@ data class Doc(
                 "script" to it.script,
             )
         },
+        "tables" to tables,
         "blocks" to blocks.map {
             mapOf(
                 "kind" to it.kind,

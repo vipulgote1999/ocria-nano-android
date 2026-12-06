@@ -19,3 +19,9 @@ out/
 .gradle/
 .kotlin/
 *.log
+
+# platform jar (fetched)
+third_party/android/
+# APK assets are generated from models/ + fixtures/
+app/src/main/assets/models/
+app/src/main/assets/samples/

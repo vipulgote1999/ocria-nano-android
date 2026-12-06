@@ -9,9 +9,9 @@ import java.io.File
  * Layout matches the Hugging Face repository `llamaindex/OCRia-nano-1`
  * (`scripts/fetch-models.sh` copies it into `models/`).
  */
-class Models(dir: File, private val rt: OrtRuntime, timings: Timings = Timings()) : AutoCloseable {
+class Models(source: ModelSource, private val rt: OrtRuntime, timings: Timings = Timings()) : AutoCloseable {
 
-    private val dir = dir.also { require(it.isDirectory) { "model dir missing: $it" } }
+    constructor(dir: File, rt: OrtRuntime, timings: Timings = Timings()) : this(DirModelSource(dir), rt, timings)
 
     val det: OrtSession
     val router: OrtSession
@@ -22,8 +22,8 @@ class Models(dir: File, private val rt: OrtRuntime, timings: Timings = Timings()
     val tablenet: OrtSession
     val charsets: Map<String, List<String>>
 
-    private val detMeta: Map<String, Any> = file("det.meta.json").takeIf { it.isFile }
-        ?.let { Json.flatObject(it.readText()) } ?: emptyMap()
+    private val detMeta: Map<String, Any> = source.takeIf { it.has("det.meta.json") }
+        ?.let { Json.flatObject(String(it.read("det.meta.json"), Charsets.UTF_8)) } ?: emptyMap()
 
     /** det.meta.json carries per-release calibration overrides (ocria-nano 1.0.1 ships 0.55). */
     val detThreshold: Double = (detMeta["thresh"] as? Double) ?: DET_THRESH
@@ -32,19 +32,20 @@ class Models(dir: File, private val rt: OrtRuntime, timings: Timings = Timings()
     init {
         val loaded = timings.stage("load_models") {
             val s = arrayOf(
-                rt.session(file("det.onnx")),
-                rt.session(file("router.onnx")),
-                rt.session(file("rec_latin.onnx")),
-                rt.session(file("rec_cjk.onnx")),
-                rt.session(file("rec_rtl.onnx")),
-                rt.session(file("rec_world.onnx")),
-                rt.session(file("tablenet.onnx")),
+                rt.session(source.read("det.onnx")),
+                rt.session(source.read("router.onnx")),
+                rt.session(source.read("rec_latin.onnx")),
+                rt.session(source.read("rec_cjk.onnx")),
+                rt.session(source.read("rec_rtl.onnx")),
+                rt.session(source.read("rec_world.onnx")),
+                rt.session(source.read("tablenet.onnx")),
             )
+            fun json(name: String) = Json.stringArray(String(source.read(name), Charsets.UTF_8))
             val sets = mapOf(
-                "latin" to Json.stringArray(file("rec_latin.charset.json").readText()),
-                "cjk" to Json.stringArray(file("rec_cjk.charset.json").readText()),
-                "rtl" to Json.stringArray(file("rec_rtl.charset.json").readText()),
-                "world" to Json.stringArray(file("rec_world.charset.json").readText()),
+                "latin" to json("rec_latin.charset.json"),
+                "cjk" to json("rec_cjk.charset.json"),
+                "rtl" to json("rec_rtl.charset.json"),
+                "world" to json("rec_world.charset.json"),
             )
             s to sets
         }
@@ -59,9 +60,12 @@ class Models(dir: File, private val rt: OrtRuntime, timings: Timings = Timings()
         charsets = loaded.second
     }
 
-    fun file(name: String): File = File(dir, name)
+
 
     private val recognizers = HashMap<String, Recognizer>()
+
+    /** LayoutNet over the same ORT runtime; null when the page has too few units. */
+    val layoutNet: LayoutNet by lazy { LayoutNet(tablenet, rt.env) }
 
     fun recognizer(script: String): Pair<OrtSession, List<String>> = when (script) {
         "cjk" -> recCjk to charsets.getValue("cjk")
