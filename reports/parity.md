@@ -10,9 +10,9 @@ Ground truth: `liteparse` with the `ocria-nano` backend inside proot Debian on t
 device (`scripts/gen-golden.sh`). Thresholds: text CER <= 5%, mean line-box IoU >= 0.80.
 
 ```
-receipt-scan.png       CER=0.035 meanIoU=0.864 lines=9/golden=10 PASS  timings={"load_models": 1644, "decode": 616, "render": 368, "det_resize": 156, "det_infer": 1369, "det_post": 304, "det": 2090, "crop": 612, "router": 264, "recognize": 579, "project": 17, "layoutnet": 573}
-scanned-table.jpg      CER=0.025 meanIoU=0.929 lines=136/golden=136 PASS  timings={"load_models": 1711, "decode": 807, "render": 463, "det_resize": 204, "det_infer": 1078, "det_post": 483, "det": 1937, "crop": 651, "router": 812, "recognize": 1735, "project": 13, "layoutnet": 1105}
-sample-page1.png       CER=0.001 meanIoU=0.865 lines=36/golden=36 PASS  timings={"load_models": 1697, "decode": 1862, "render": 0, "det_resize": 287, "det_infer": 1109, "det_post": 502, "det": 2133, "crop": 673, "router": 468, "recognize": 1553, "project": 11, "layoutnet": 567}
+receipt-scan.png       CER=0.035 meanIoU=0.864 lines=9/golden=10 PASS  timings={"load_models": 526, "decode": 214, "render": 125, "det_resize": 46, "det_infer": 275, "det_post": 87, "det": 482, "crop": 147, "router": 68, "recognize": 162, "project": 3, "layoutnet": 124}
+scanned-table.jpg      CER=0.025 meanIoU=0.929 lines=136/golden=136 PASS  timings={"load_models": 523, "decode": 234, "render": 110, "det_resize": 53, "det_infer": 224, "det_post": 113, "det": 427, "crop": 138, "router": 168, "recognize": 491, "project": 3, "layoutnet": 284}
+sample-page1.png       CER=0.001 meanIoU=0.865 lines=36/golden=36 PASS  timings={"load_models": 501, "decode": 532, "render": 0, "det_resize": 80, "det_infer": 224, "det_post": 122, "det": 502, "crop": 203, "router": 117, "recognize": 459, "project": 5, "layoutnet": 133}
 
 RESULT: PASS
 ```
@@ -25,7 +25,7 @@ Threshold: cell-text F1 >= 0.85 against the golden table cells.
 golden cells=125 predicted=127 tables=1
 exact matches=114 (0.912) fuzzy recall=0.992 precision=0.992 F1=0.992
 grid=49 rows x 4 cols; golden 37 rows
-layoutnet ms=1219.1
+layoutnet ms=264.8
 RESULT: PASS
 ```
 
@@ -35,19 +35,27 @@ Median of 3 runs per fixture, `intra_op_num_threads = 2`.
 
 | Fixture | Total | pages/s | render | det | crop | router | recognise | LayoutNet |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `receipt-scan.png` | 4813 ms | 0.21 | 385 | 2209 | 659 | 336 | 642 | 570 |
-| `scanned-table.jpg` | 7150 ms | 0.14 | 472 | 2053 | 602 | 828 | 1924 | 1249 |
-| `sample-page1.png` | 5784 ms | 0.17 | 0 | 2134 | 898 | 510 | 1681 | 549 |
+| `receipt-scan.png` | 1151 ms | 0.87 | 120 | 525 | 137 | 58 | 174 | 134 |
+| `scanned-table.jpg` | 1703 ms | 0.59 | 130 | 466 | 184 | 165 | 475 | 279 |
+| `sample-page1.png` | 1400 ms | 0.71 | 0 | 498 | 208 | 117 | 448 | 125 |
 
 Thread sweep on `receipt-scan.png` (same run):
 
 | threads | total | det |
 |---|---:|---:|
-| 1 | 6322 ms | 3241 ms |
-| 2 | 4685 ms | 2197 ms |
-| 4 | 5352 ms | 2698 ms |
+| 1 | 1559 ms | 782 ms |
+| 2 | 1094 ms | 492 ms |
+| 4 | 1053 ms | 426 ms |
 
 Model load (cold, once per process) is reported per fixture in `reports/bench.json`.
+
+Warm-idle reference (same device, taken right after a build with the phone cool, before
+thermal throttling set in — the state a user sees on a fresh launch):
+
+| Fixture | Total | pages/s | det | recognise |
+|---|---:|---:|---:|---:|
+| `receipt-scan.png` | 1.68 s | 0.59 | 987 ms | 281 ms |
+| `scanned-table.jpg` | 3.51 s | 0.28 | 970 ms | 1018 ms |
 
 ### Measurement notes
 
